@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Wawa Logistics Portfolio</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Mali:wght@300;400;500;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family: 'Poppins', sans-serif;
+      background:
+      linear-gradient(rgba(255,255,255,0.85), rgba(255,255,255,0.9)),
+      url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?q=80&w=1600&auto=format&fit=crop');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color:#3d2b1f;
+      overflow-x:hidden;
+    }
+
+    /* Floating Animation */
+    @keyframes float {
+      0% { transform: translateY(0px);}
+      50% { transform: translateY(-10px);}
+      100% { transform: translateY(0px);}
+    }
+
+    @keyframes fadeIn {
+      from{
+        opacity:0;
+        transform:translateY(30px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    header{
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      padding:40px;
+      position:relative;
+    }
+
+    .hero{
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: blur(10px);
+      border-radius:30px;
+      padding:50px;
+      max-width:1000px;
+      box-shadow:0 10px 30px rgba(0,0,0,0.15);
+      animation:fadeIn 1.5s ease;
+      border:3px solid #8bbccc;
+    }
+
+    .profile-img{
+      width:220px;
+      height:220px;
+      object-fit:cover;
+      border-radius:50%;
+      border:8px solid #7aa7c7;
+      margin-bottom:25px;
+      animation: float 4s ease-in-out infinite;
+      box-shadow:0 10px 20px rgba(0,0,0,0.2);
+    }
+
+    h1{
+      font-family:'Mali', cursive;
+      font-size:55px;
+      color:#5c4033;
+      margin-bottom:10px;
+    }
+
+    .student-id{
+      color:#4e6e81;
+      font-weight:600;
+      font-size:18px;
+      margin-bottom:10px;
+    }
+
+    .major{
+      font-size:22px;
+      color:#3c5b6f;
+      margin-bottom:25px;
+      font-weight:600;
+    }
+
+    .intro{
+      font-size:18px;
+      line-height:1.9;
+      color:#4a3a2d;
+    }
+
+    section{
+      padding:80px 10%;
+    }
+
+    .section-title{
+      text-align:center;
+      font-size:40px;
+      font-family:'Mali', cursive;
+      color:#5c4033;
+      margin-bottom:50px;
+    }
+
+    /* Accordion */
+    .accordion{
+      max-width:1000px;
+      margin:auto;
+    }
+
+    .accordion-item{
+      background:rgba(255,255,255,0.92);
+      border-radius:20px;
+      margin-bottom:20px;
+      overflow:hidden;
+      box-shadow:0 8px 20px rgba(0,0,0,0.08);
+      border-left:8px solid #6ea8c7;
+      transition:0.4s;
+    }
+
+    .accordion-item:hover{
+      transform:translateY(-5px);
+    }
+
+    .accordion-header{
+      padding:25px;
+      font-size:24px;
+      cursor:pointer;
+      font-weight:700;
+      color:#4e342e;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      background:linear-gradient(135deg,#d2b48c,#9ec5d6);
+    }
+
+    .accordion-content{
+      max-height:0;
+      overflow:hidden;
+      transition:max-height 0.5s ease;
+      background:white;
+      padding:0 25px;
+    }
+
+    .accordion-content p,
+    .accordion-content li{
+      padding:10px 0;
+      line-height:1.8;
+      color:#4a4a4a;
+    }
+
+    .accordion-item.active .accordion-content{
+      max-height:500px;
+      padding:20px 25px;
+    }
+
+    ul{
+      padding-left:20px;
+    }
+
+    /* Skill cards */
+    .skills-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:25px;
+      margin-top:40px;
+    }
+
+    .skill-card{
+      background:rgba(255,255,255,0.9);
+      padding:30px;
+      border-radius:25px;
+      text-align:center;
+      transition:0.4s;
+      box-shadow:0 8px 18px rgba(0,0,0,0.1);
+      border-top:6px solid #7fa9c7;
+    }
+
+    .skill-card:hover{
+      transform:translateY(-10px) scale(1.03);
+    }
+
+    .skill-card img{
+      width:90px;
+      margin-bottom:20px;
+    }
+
+    .skill-card h3{
+      color:#5a3f2e;
+      margin-bottom:15px;
+    }
+
+    footer{
+      text-align:center;
+      padding:50px 20px;
+      background:#4b3621;
+      color:white;
+    }
+
+    .contact{
+      margin-top:20px;
+      line-height:2;
+      font-size:18px;
+    }
+
+    .tag{
+      display:inline-block;
+      background:#7aa7c7;
+      color:white;
+      padding:10px 18px;
+      border-radius:30px;
+      margin:10px;
+      font-size:15px;
+      font-weight:600;
+    }
+
+    .smart-text{
+      margin-top:25px;
+      font-size:22px;
+      color:#5a4030;
+      font-weight:700;
+    }
+
+    .transport-image{
+      width:100%;
+      border-radius:25px;
+      margin-top:40px;
+      box-shadow:0 10px 20px rgba(0,0,0,0.15);
+    }
+
+    @media(max-width:768px){
+
+      h1{
+        font-size:40px;
+      }
+
+      .hero{
+        padding:30px;
+      }
+
+      .profile-img{
+        width:180px;
+        height:180px;
+      }
+
+      .accordion-header{
+        font-size:20px;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- HERO SECTION -->
+  <header>
+    <div class="hero">
+
+      <!-- เปลี่ยนชื่อไฟล์รูปโปรไฟล์ตรงนี้ -->
+      <img src="IMG_5631.jpeg" alt="Profile" class="profile-img">
+
+      <h1>Nirapa Srilerd</h1>
+
+      <div class="student-id">
+        6650100196
+      </div>
+
+      <div class="major">
+        Logistics and Transportation (LTM)<br>
+        Panyapiwat Institute of Management
+      </div>
+
+      <p class="intro">
+        สวัสดีค่ะ ฉันชื่อ <b>“วาวา”</b><br><br>
+
+        นักศึกษาโลจิสติกส์ชั้นปีที่ 3 ที่เชื่อในการทำงานแบบ 
+        <b>Smart & Fast</b> ✨<br>
+
+        มีความสนใจด้าน Data Analysis, AI Technology และ Supply Chain Management
+        เพื่อพัฒนาระบบขนส่ง คลังสินค้า และการบริหารสต็อกให้มีประสิทธิภาพสูงสุด
+
+        พร้อมเรียนรู้ ลงมือทำจริง และแก้ปัญหาเฉพาะหน้าได้อย่างมืออาชีพ 💼
+      </p>
+
+      <div class="smart-text">
+        “Smart Logistics Powered by AI”
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ABOUT SECTION -->
+  <section>
+
+    <h2 class="section-title">About Me</h2>
+
+    <div class="accordion">
+
+      <div class="accordion-item">
+        <div class="accordion-header">
+          Career Goal 🚀
+          <span>+</span>
+        </div>
+
+        <div class="accordion-content">
+          <p>
+            มุ่งพัฒนาตัวเองสู่สายงานด้าน 
+            Logistics & Supply Chain Management 
+            ที่ผสานการใช้ AI และ Data Technology 
+            เพื่อเพิ่มประสิทธิภาพในการวางแผน 
+            การขนส่ง และการจัดการข้อมูลในองค์กร
+          </p>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <div class="accordion-header">
+          Logistics Skills 📦
+          <span>+</span>
+        </div>
+
+        <div class="accordion-content">
+          <ul>
+            <li>การจัดการระบบขนส่ง (5 Modes of Transport)</li>
+            <li>การคำนวณต้นทุนโลจิสติกส์</li>
+            <li>Inventory & Warehouse Management</li>
+            <li>การวางแผนกระบวนการขนส่ง</li>
+            <li>การวิเคราะห์ข้อมูลด้านโลจิสติกส์</li>
+            <li>Supply Chain Coordination</li>
+            <li>การจัดทำเอกสารและรายงานด้านโลจิสติกส์</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <div class="accordion-header">
+          จุดเด่น 🌟
+          <span>+</span>
+        </div>
+
+        <div class="accordion-content">
+          <ul>
+            <li>ผสมผสานความคิดสร้างสรรค์เข้ากับเทคโนโลยี</li>
+            <li>พัฒนาทักษะการใช้ AI เพื่อสร้างผลงานจริง</li>
+            <li>มีความละเอียด รอบคอบ และแก้ปัญหาเฉพาะหน้าได้ดี</li>
+            <li>พร้อมเรียนรู้และพัฒนาตัวเองอยู่เสมอ</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- SKILLS -->
+  <section>
+
+    <h2 class="section-title">Professional Logistics Skills</h2>
+
+    <div class="skills-grid">
+
+      <div class="skill-card">
+        <img src="https://cdn-icons-png.flaticon.com/512/2900/2900242.png">
+        <h3>Transportation</h3>
+        <p>วางแผนการขนส่งอย่างมีประสิทธิภาพ</p>
+      </div>
+
+      <div class="skill-card">
+        <img src="https://cdn-icons-png.flaticon.com/512/679/679720.png">
+        <h3>Warehouse</h3>
+        <p>บริหารคลังสินค้าและสต็อกอย่างแม่นยำ</p>
+      </div>
+
+      <div class="skill-card">
+        <img src="https://cdn-icons-png.flaticon.com/512/4149/4149680.png">
+        <h3>Data Analysis</h3>
+        <p>ใช้ข้อมูลช่วยตัดสินใจและแก้ปัญหา</p>
+      </div>
+
+      <div class="skill-card">
+        <img src="https://cdn-icons-png.flaticon.com/512/2103/2103633.png">
+        <h3>AI Technology</h3>
+        <p>ประยุกต์ AI เพื่อเพิ่ม Productivity</p>
+      </div>
+
+    </div>
+
+    <img 
+      class="transport-image"
+      src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?q=80&w=1600&auto=format&fit=crop"
+      alt="Logistics"
+    >
+
+  </section>
+
+  <!-- CONTACT -->
+  <footer>
+
+    <h2 style="font-family:'Mali', cursive; font-size:38px;">
+      Contact Me
+    </h2>
+
+    <div class="contact">
+      📧 Email: Wawanira@example.com <br>
+      📱 Phone: 062-XXX-XXXX <br>
+      📍 Bangkok / Nonthaburi <br>
+      💼 LinkedIn: your-linkedin <br>
+      💻 Portfolio / GitHub: your-link
+    </div>
+
+    <div style="margin-top:30px;">
+      <span class="tag">Logistics</span>
+      <span class="tag">Supply Chain</span>
+      <span class="tag">AI Technology</span>
+      <span class="tag">Smart Warehouse</span>
+      <span class="tag">Transportation</span>
+    </div>
+
+    <p style="margin-top:35px;">
+      © 2026 Wawa Logistics Portfolio
+    </p>
+
+  </footer>
+
+  <script>
+
+    const accordionItems = document.querySelectorAll(".accordion-item");
+
+    accordionItems.forEach(item => {
+
+      const header = item.querySelector(".accordion-header");
+
+      header.addEventListener("click", () => {
+
+        item.classList.toggle("active");
+
+      });
+
+    });
+
+  </script>
+
+</body>
+</html>
